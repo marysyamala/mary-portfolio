@@ -30,29 +30,28 @@ export default function Home() {
 
           <Reveal as="div" className="aboutContent" delay={0.1}>
             <p className="aboutLead">
-              I&apos;m a <strong>Business &amp; Data Analyst</strong> with 3+ years
-              turning complex data into <strong>actionable insights, better
-              processes, and AI-powered solutions.</strong>
+              I&apos;m a <strong>GenAI Engineer</strong> working at the
+              intersection of <strong>AI/ML, NLP, and data engineering.</strong>
             </p>
 
             <p>
-              I work across the full data lifecycle — gathering requirements,
-              validating data quality, automating SQL/Python/API workflows, and
-              building Power BI &amp; Tableau dashboards that help stakeholders
-              make confident, data-driven decisions.
+              I build real-time AI products — most recently a market-intelligence
+              platform that ingests live news, scores FinBERT sentiment, and
+              serves evidence-grounded RAG/GenAI workflows via FastAPI — all on
+              reliable, point-in-time data pipelines.
             </p>
 
             <p>
               I hold a Master&apos;s in Business Analytics &amp; Artificial
               Intelligence from The University of Texas at Dallas, and pair strong
-              analytics foundations with NLP (FinBERT), LLMs, and evidence-grounded
-              AI to build solutions you can trust.
+              data-engineering foundations with LLMs, model evaluation, and MLOps
+              to ship AI you can trust.
             </p>
 
             <div className="aboutDetails">
               <div>
                 <span>FOCUS</span>
-                <p>Data Analytics · BI · AI</p>
+                <p>GenAI · AI/ML · NLP</p>
               </div>
 
               <div>
@@ -67,7 +66,7 @@ export default function Home() {
 
               <div>
                 <span>OPEN TO</span>
-                <p>Data &amp; Business Analyst Roles</p>
+                <p>GenAI / AI &amp; ML Roles</p>
               </div>
             </div>
           </Reveal>
@@ -166,15 +165,15 @@ export default function Home() {
 
             <div className="projectContent">
               <p className="projectType">
-                NLP · RAG · MARKET INTELLIGENCE
+                GENAI · NLP · MARKET INTELLIGENCE
               </p>
 
               <h3>AKSYTAI</h3>
 
               <p className="projectDescription">
-                A self-built real-time market-intelligence platform that
+                A real-time market-intelligence platform (Symplore) that
                 ingests live news, scores FinBERT sentiment, and serves
-                evidence-grounded RAG workflows via FastAPI on
+                evidence-grounded RAG/GenAI workflows via FastAPI on
                 point-in-time data pipelines deployed across AWS.
               </p>
 
@@ -581,7 +580,7 @@ export default function Home() {
             MS<span>.</span>
           </a>
 
-          <p>Data Analytics · BI · AI</p>
+          <p>GenAI · AI/ML · NLP</p>
         </div>
 
         <p className="footerText">

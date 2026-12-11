@@ -118,6 +118,41 @@ const STYLES = `
   @media (max-width: 768px) {
     .cdh-avatar { width: 96px; height: 96px; left: -14px; bottom: -14px; }
   }
+
+  /* 3D pointer-parallax laptop */
+  .cdh-laptop { perspective: 1300px; }
+  .cdh-tilt {
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .cdh-screen { transform: translateZ(24px); }
+
+  /* Cursor-follow spotlight across the hero */
+  .cdh-spot {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    opacity: 0; transition: opacity 0.45s ease;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 40%), rgba(163,255,95,0.13), transparent 72%);
+  }
+  .cdh:hover .cdh-spot { opacity: 1; }
+
+  /* Animated shimmer on the headline accent */
+  .cdh-shimmer {
+    background: linear-gradient(100deg, var(--accent) 18%, #eaffce 46%, var(--accent) 72%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: cdhShimmer 5.5s linear infinite;
+  }
+  @keyframes cdhShimmer { to { background-position: 200% center; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cdh-shimmer {
+      animation: none;
+      -webkit-text-fill-color: var(--accent); color: var(--accent);
+    }
+    .cdh-spot { display: none; }
+  }
 `;
 
 const BARS = [38, 55, 46, 70, 60, 88, 74];
@@ -205,11 +240,74 @@ export default function CinematicDataHero() {
     return () => ctx.revert();
   }, []);
 
+  // 3D pointer-parallax tilt, cursor spotlight, and magnetic primary CTA.
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || window.innerWidth < 768) return;
+
+    const tilt = el.querySelector<HTMLElement>(".cdh-tilt");
+    const cta = el.querySelector<HTMLElement>(".cdh-cta");
+
+    let trx = 0, try_ = 0, crx = 0, cry = 0; // tilt target / current
+    let mtx = 0, mty = 0, mcx = 0, mcy = 0; // magnetic target / current
+    let raf = 0;
+
+    const onMove = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      trx = -ny * 7;
+      try_ = nx * 10;
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+      if (cta) {
+        const cr = cta.getBoundingClientRect();
+        const dx = e.clientX - (cr.left + cr.width / 2);
+        const dy = e.clientY - (cr.top + cr.height / 2);
+        if (Math.hypot(dx, dy) < 150) {
+          mtx = dx * 0.22;
+          mty = dy * 0.22;
+        } else {
+          mtx = 0;
+          mty = 0;
+        }
+      }
+    };
+
+    const onLeave = () => {
+      trx = 0; try_ = 0; mtx = 0; mty = 0;
+    };
+
+    const loop = () => {
+      crx += (trx - crx) * 0.08;
+      cry += (try_ - cry) * 0.08;
+      if (tilt) tilt.style.transform = `rotateX(${crx.toFixed(2)}deg) rotateY(${cry.toFixed(2)}deg)`;
+      mcx += (mtx - mcx) * 0.14;
+      mcy += (mty - mcy) * 0.14;
+      if (cta) cta.style.transform = `translate(${mcx.toFixed(2)}px, ${mcy.toFixed(2)}px)`;
+      raf = requestAnimationFrame(loop);
+    };
+
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    raf = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
   return (
     <section ref={root} id="home" className="cdh" aria-label="Intro">
       <style dangerouslySetInnerHTML={{ __html: STYLES }} />
       <div className="cdh-aurora" aria-hidden="true" />
       <div className="cdh-grid" aria-hidden="true" />
+      <div className="cdh-spot" aria-hidden="true" />
       <div className="cdh-grain" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto flex w-[min(1100px,90%)] flex-col items-center gap-12 py-16 text-center">
@@ -217,25 +315,25 @@ export default function CinematicDataHero() {
         <div className="cdh-intro">
           <div className="flex items-center justify-center gap-2 text-[0.72rem] font-bold tracking-[0.17em] text-[color:var(--accent)]">
             <span className="inline-block h-2 w-2 rounded-full bg-[color:var(--accent)] shadow-[0_0_10px_var(--accent)]" />
-            DATA ANALYTICS · BUSINESS INTELLIGENCE · AI
+            GENAI · AI/ML · NLP
           </div>
 
           <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.6rem,6.5vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-[color:var(--text)]">
             Turn data into{" "}
-            <span className="text-[color:var(--accent)]">intelligent decisions.</span>
+            <span className="cdh-shimmer">intelligent decisions.</span>
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-[1.05rem] leading-relaxed text-[color:var(--muted)]">
             I&apos;m <strong className="text-[color:var(--text)]">Mary Syamala</strong>{" "}
-            — a Business &amp; Data Analyst turning complex data into actionable
-            insights, and building AI-powered solutions with FinBERT NLP, SQL,
-            Python, and BI dashboards.
+            — a GenAI Engineer building real-time AI products: news-driven market
+            intelligence, FinBERT NLP, and evidence-grounded RAG on scalable data
+            pipelines.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
               href="#projects"
-              className="cdh-cta inline-flex items-center gap-3 rounded bg-[color:var(--accent)] px-6 py-3.5 text-sm font-bold text-[#081006] transition-transform hover:-translate-y-0.5"
+              className="cdh-cta inline-flex items-center gap-3 rounded bg-[color:var(--accent)] px-6 py-3.5 text-sm font-bold text-[#081006] will-change-transform"
             >
               View My Work <span aria-hidden="true">→</span>
             </a>
@@ -250,6 +348,7 @@ export default function CinematicDataHero() {
 
         {/* Centered laptop with the assembling dashboard + founder avatar */}
         <div className="cdh-laptop relative">
+         <div className="cdh-tilt">
           <div className="cdh-avatar" aria-hidden="true">
             <div className="cdh-avatar-ring" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -323,6 +422,7 @@ export default function CinematicDataHero() {
             </div>
           </div>
           <div className="cdh-base" aria-hidden="true" />
+         </div>
         </div>
       </div>
     </section>
