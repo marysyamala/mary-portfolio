@@ -5,7 +5,7 @@ import { AdaptiveDpr } from "@react-three/drei";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
-const ACCENT = new THREE.Color("#a3ff5f");
+const ACCENT = new THREE.Color("#c2a071");
 const LINK_DISTANCE = 2.2;
 
 type NetworkProps = { count: number };
@@ -159,7 +159,7 @@ export default function HeroScene({ count = 68 }: { count?: number }) {
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       frameloop="always"
     >
-      <fog attach="fog" args={["#080a0c", 8, 17]} />
+      <fog attach="fog" args={["#17110c", 8, 17]} />
       <Network count={count} />
       <AdaptiveDpr pixelated={false} />
     </Canvas>

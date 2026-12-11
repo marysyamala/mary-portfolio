@@ -25,7 +25,7 @@ const STYLES = `
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
     background:
-      linear-gradient(180deg, rgba(163,255,95,0.03), transparent),
+      linear-gradient(180deg, rgba(194,160,113,0.04), transparent),
       var(--background);
     overflow: hidden;
     padding: 1.4rem 0;

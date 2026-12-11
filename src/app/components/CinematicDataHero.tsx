@@ -20,9 +20,9 @@ const STYLES = `
   .cdh-aurora {
     position: absolute; inset: -20% -10%; z-index: 0; pointer-events: none;
     background:
-      radial-gradient(42% 46% at 22% 28%, rgba(163,255,95,0.16), transparent 60%),
-      radial-gradient(38% 42% at 82% 22%, rgba(80,180,255,0.12), transparent 62%),
-      radial-gradient(50% 50% at 60% 85%, rgba(163,255,95,0.10), transparent 65%);
+      radial-gradient(42% 46% at 22% 28%, rgba(194,160,113,0.16), transparent 60%),
+      radial-gradient(38% 42% at 82% 22%, rgba(176,120,70,0.13), transparent 62%),
+      radial-gradient(50% 50% at 60% 85%, rgba(194,160,113,0.10), transparent 65%);
     filter: blur(14px);
     animation: cdhDrift 18s ease-in-out infinite alternate;
   }
@@ -40,8 +40,8 @@ const STYLES = `
     position: absolute; inset: 0; z-index: 0; pointer-events: none;
     background-size: 60px 60px;
     background-image:
-      linear-gradient(to right, rgba(163,255,95,0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(163,255,95,0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgba(194,160,113,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(194,160,113,0.05) 1px, transparent 1px);
     mask-image: radial-gradient(ellipse at 50% 55%, black 0%, transparent 70%);
     -webkit-mask-image: radial-gradient(ellipse at 50% 55%, black 0%, transparent 70%);
   }
@@ -66,9 +66,9 @@ const STYLES = `
   .cdh-laptop { width: min(860px, 100%); margin: 0 auto; }
   .cdh-screen {
     position: relative;
-    border: 12px solid #15181b;
+    border: 12px solid #2a2017;
     border-radius: 16px 16px 5px 5px;
-    background: #0a0d0f;
+    background: #140f0a;
     box-shadow:
       0 45px 90px -35px rgba(0,0,0,0.9),
       inset 0 0 0 1px rgba(255,255,255,0.03);
@@ -76,26 +76,26 @@ const STYLES = `
   .cdh-screen::before { /* camera dot */
     content: ""; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
     width: 5px; height: 5px; border-radius: 50%;
-    background: #2b3036; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+    background: #372c20; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
   }
   .cdh-base {
     position: relative;
     width: 116%; margin-left: -8%; height: 15px;
-    background: linear-gradient(180deg, #3a4046 0%, #191c1f 100%);
+    background: linear-gradient(180deg, #4a3d2e 0%, #1c160f 100%);
     border-radius: 0 0 16px 16px;
     box-shadow: 0 22px 34px -14px rgba(0,0,0,0.85);
   }
   .cdh-base::before { /* trackpad lip notch */
     content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 130px; height: 7px; background: #0d0f11; border-radius: 0 0 9px 9px;
+    width: 130px; height: 7px; background: #130d08; border-radius: 0 0 9px 9px;
   }
 
   .cdh-bar {
-    background: linear-gradient(180deg, var(--accent), rgba(163,255,95,0.25));
+    background: linear-gradient(180deg, var(--accent), rgba(194,160,113,0.25));
     transform-origin: bottom;
     border-radius: 3px 3px 0 0;
   }
-  .cdh-kpi { background: #0c0f11; border: 1px solid var(--border); }
+  .cdh-kpi { background: #1b140d; border: 1px solid var(--border); }
 
   /* Founder avatar (photo in a lime ring) overlapping the laptop */
   .cdh-avatar {
@@ -107,13 +107,13 @@ const STYLES = `
   .cdh-avatar-ring {
     position: absolute; inset: 0; border-radius: 9999px;
     background: var(--accent);
-    box-shadow: 0 20px 45px -12px rgba(163,255,95,0.45);
+    box-shadow: 0 20px 45px -12px rgba(194,160,113,0.45);
   }
   .cdh-avatar img {
     position: absolute; inset: 8px;
     width: calc(100% - 16px); height: calc(100% - 16px);
     object-fit: cover; border-radius: 9999px;
-    border: 2px solid #081006;
+    border: 2px solid #2a1d10;
   }
   @media (max-width: 768px) {
     .cdh-avatar { width: 96px; height: 96px; left: -14px; bottom: -14px; }
@@ -132,13 +132,13 @@ const STYLES = `
   .cdh-spot {
     position: absolute; inset: 0; z-index: 2; pointer-events: none;
     opacity: 0; transition: opacity 0.45s ease;
-    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 40%), rgba(163,255,95,0.13), transparent 72%);
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 40%), rgba(194,160,113,0.13), transparent 72%);
   }
   .cdh:hover .cdh-spot { opacity: 1; }
 
   /* Animated shimmer on the headline accent */
   .cdh-shimmer {
-    background: linear-gradient(100deg, var(--accent) 18%, #eaffce 46%, var(--accent) 72%);
+    background: linear-gradient(100deg, var(--accent) 18%, #f3e6cc 46%, var(--accent) 72%);
     background-size: 200% auto;
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent; color: transparent;
@@ -333,7 +333,7 @@ export default function CinematicDataHero() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
               href="#projects"
-              className="cdh-cta inline-flex items-center gap-3 rounded bg-[color:var(--accent)] px-6 py-3.5 text-sm font-bold text-[#081006] will-change-transform"
+              className="cdh-cta inline-flex items-center gap-3 rounded bg-[color:var(--accent)] px-6 py-3.5 text-sm font-bold text-[#2a1d10] will-change-transform"
             >
               View My Work <span aria-hidden="true">→</span>
             </a>
@@ -410,7 +410,7 @@ export default function CinematicDataHero() {
               </div>
 
               {/* Bar chart */}
-              <div className="mt-4 flex h-36 items-end justify-between gap-2 rounded-xl border border-[color:var(--border)] bg-[#0a0d0f] p-4">
+              <div className="mt-4 flex h-36 items-end justify-between gap-2 rounded-xl border border-[color:var(--border)] bg-[#140f0a] p-4">
                 {BARS.map((h, i) => (
                   <div
                     key={i}
