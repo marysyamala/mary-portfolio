@@ -21,7 +21,7 @@ export default function HeroBackground() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const ACCENT = "160, 99, 43"; // --accent as rgb
+    const ACCENT = "79, 70, 229"; // --accent as rgb
     let width = 0;
     let height = 0;
     let dpr = 1;
