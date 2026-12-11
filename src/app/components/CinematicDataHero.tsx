@@ -320,7 +320,8 @@ export default function CinematicDataHero() {
 
           <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.6rem,6.5vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-[color:var(--text)]">
             Turn data into{" "}
-            <span className="cdh-shimmer">intelligent decisions.</span>
+            <span className="cdh-shimmer">intelligent decisions</span>
+            <span className="text-[color:var(--anchor)]">.</span>
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-[1.05rem] leading-relaxed text-[color:var(--muted)]">
@@ -367,7 +368,7 @@ export default function CinematicDataHero() {
                   </span>
                 </div>
                 <span className="flex items-center gap-1.5 rounded-full border border-[color:var(--border)] px-2.5 py-1 font-mono text-[0.58rem] font-bold tracking-widest text-[color:var(--accent)]">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[color:var(--accent)]" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[color:var(--anchor)]" />
                   LIVE
                 </span>
               </div>
