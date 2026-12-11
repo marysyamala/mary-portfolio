@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f6f8;
+  --background: #f4f4f5;
   --surface: #ffffff;
-  --text: #15171c;
-  --muted: #697086;
-  --border: #e5e7eb;
-  --accent: #4f46e5;
+  --text: #17181c;
+  --muted: #6c6e74;
+  --border: #e4e4e7;
+  --accent: #1f2024;
 }
 
 /* Register semantic tokens for Tailwind v4 utilities (bg-background, text-foreground, bg-accent) */
@@ -36,7 +36,7 @@ body {
   background:
     radial-gradient(
       circle at 75% 25%,
-      rgba(79, 70, 229, 0.08),
+      rgba(31, 32, 36, 0.08),
       transparent 30%
     ),
     var(--background);
@@ -101,7 +101,7 @@ section[id] {
 }
 
 .siteHeader.scrolled {
-  background: rgba(245, 246, 248, 0.82);
+  background: rgba(244, 244, 245, 0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom-color: var(--border);
@@ -210,7 +210,7 @@ section[id] {
 
   border-radius: 50%;
 
-  box-shadow: 0 0 15px rgba(79, 70, 229, 0.7);
+  box-shadow: 0 0 15px rgba(31, 32, 36, 0.7);
 }
 
 .hero h1 {
@@ -320,7 +320,7 @@ section[id] {
   align-items: center;
   gap: 15px;
 
-  color: #aab1c0;
+  color: #b4b4b8;
 
   font-size: 0.65rem;
 
@@ -493,7 +493,7 @@ section[id] {
 }
 
 .projectCard:hover {
-  border-color: rgba(79, 70, 229, 0.4);
+  border-color: rgba(31, 32, 36, 0.4);
 }
 
 /* Cursor-following spotlight (position set via --mx / --my in TiltCard). */
@@ -505,7 +505,7 @@ section[id] {
 
   background: radial-gradient(
     520px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(79, 70, 229, 0.1),
+    rgba(31, 32, 36, 0.1),
     transparent 45%
   );
 
@@ -532,7 +532,7 @@ section[id] {
   background:
     radial-gradient(
       circle at 20% 40%,
-      rgba(79, 70, 229, 0.08),
+      rgba(31, 32, 36, 0.08),
       transparent 35%
     ),
     var(--surface);
@@ -549,14 +549,14 @@ section[id] {
 }
 
 .projectIndex {
-  color: #aab1c0;
+  color: #b4b4b8;
   font-family: monospace;
   font-size: 0.75rem;
 }
 
 .projectStatus,
 .featuredBadge {
-  color: #8891a3;
+  color: #8d8d92;
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -567,7 +567,7 @@ section[id] {
 
   color: var(--accent);
 
-  border: 1px solid rgba(79, 70, 229, 0.25);
+  border: 1px solid rgba(31, 32, 36, 0.25);
 }
 
 .projectContent {
@@ -619,7 +619,7 @@ section[id] {
 .projectTags span {
   padding: 6px 9px;
 
-  color: #5b6475;
+  color: #56575d;
 
   border: 1px solid var(--border);
 
@@ -655,7 +655,7 @@ section[id] {
   display: flex;
   flex-direction: column;
 
-  background: #f2f4f7;
+  background: #f3f3f4;
 
   border: 1px solid var(--border);
 }
@@ -677,7 +677,7 @@ section[id] {
 }
 
 .stockVisualHeader span {
-  color: #8891a3;
+  color: #8d8d92;
 
   font-family: monospace;
   font-size: 0.6rem;
@@ -739,7 +739,7 @@ section[id] {
 
   background: linear-gradient(
     to top,
-    rgba(79, 70, 229, 0.15),
+    rgba(31, 32, 36, 0.15),
     var(--accent)
   );
 }
@@ -786,7 +786,7 @@ section[id] {
 }
 
 .chartStats span {
-  color: #9aa2b2;
+  color: #9e9ea3;
 
   font-family: monospace;
   font-size: 0.55rem;
@@ -844,7 +844,7 @@ section[id] {
 
 .skillCategoryNumber,
 .educationNumber {
-  color: #aab1c0;
+  color: #b4b4b8;
   font-family: monospace;
   font-size: 0.7rem;
 }
@@ -875,7 +875,7 @@ section[id] {
 .skillTags span {
   padding: 7px 10px;
 
-  color: #5b6475;
+  color: #56575d;
 
   border: 1px solid var(--border);
 
@@ -886,8 +886,8 @@ section[id] {
 
 .skillTags span:hover {
   color: var(--accent);
-  border-color: rgba(79, 70, 229, 0.5);
-  box-shadow: 0 0 18px rgba(79, 70, 229, 0.15);
+  border-color: rgba(31, 32, 36, 0.5);
+  box-shadow: 0 0 18px rgba(31, 32, 36, 0.15);
 }
 
 /* EDUCATION */
@@ -1101,7 +1101,7 @@ section[id] {
 }
 
 .contactLink > span {
-  color: #aab1c0;
+  color: #b4b4b8;
 
   font-size: 0.6rem;
   font-weight: 700;
@@ -1136,17 +1136,17 @@ section[id] {
   0% {
     box-shadow:
       0 0 10px var(--accent),
-      0 0 0 0 rgba(79, 70, 229, 0.45);
+      0 0 0 0 rgba(31, 32, 36, 0.45);
   }
   70% {
     box-shadow:
       0 0 10px var(--accent),
-      0 0 0 9px rgba(79, 70, 229, 0);
+      0 0 0 9px rgba(31, 32, 36, 0);
   }
   100% {
     box-shadow:
       0 0 10px var(--accent),
-      0 0 0 0 rgba(79, 70, 229, 0);
+      0 0 0 0 rgba(31, 32, 36, 0);
   }
 }
 
@@ -1157,7 +1157,7 @@ section[id] {
 }
 
 .contactButton:hover {
-  box-shadow: 0 12px 34px rgba(79, 70, 229, 0.28);
+  box-shadow: 0 12px 34px rgba(31, 32, 36, 0.28);
 }
 
 .contactButton span {
@@ -1174,7 +1174,7 @@ section[id] {
 
 .contactLink:hover {
   padding-left: 12px;
-  border-bottom-color: rgba(79, 70, 229, 0.5);
+  border-bottom-color: rgba(31, 32, 36, 0.5);
 }
 
 .contactLink:hover b {
@@ -1216,7 +1216,7 @@ section[id] {
 .footerText {
   margin-top: 5px;
 
-  color: #aab1c0;
+  color: #b4b4b8;
 
   font-size: 0.65rem;
 }
@@ -1241,7 +1241,7 @@ section[id] {
   background:
     radial-gradient(
       circle at 70% 8%,
-      rgba(79, 70, 229, 0.06),
+      rgba(31, 32, 36, 0.06),
       transparent 25%
     ),
     var(--background);
@@ -1335,7 +1335,7 @@ section[id] {
 .caseMeta span {
   display: block;
 
-  color: #8891a3;
+  color: #8d8d92;
 
   font-size: 0.58rem;
   font-weight: 700;
@@ -1578,7 +1578,7 @@ section[id] {
 }
 
 .featureList p {
-  color: #353b48;
+  color: #34353a;
 
   font-size: 0.9rem;
 }
@@ -1609,7 +1609,7 @@ section[id] {
 }
 
 .techGrid span {
-  color: #8891a3;
+  color: #8d8d92;
 
   font-size: 0.58rem;
   font-weight: 700;
@@ -1800,11 +1800,11 @@ section[id] {
   background: linear-gradient(
     180deg,
     var(--accent),
-    rgba(79, 70, 229, 0.15)
+    rgba(31, 32, 36, 0.15)
   );
   transform: scaleY(0);
   transform-origin: top center;
-  box-shadow: 0 0 14px rgba(79, 70, 229, 0.5);
+  box-shadow: 0 0 14px rgba(31, 32, 36, 0.5);
 }
 
 .timelineItem {
@@ -1845,8 +1845,8 @@ section[id] {
   border-color: var(--accent);
   background: var(--accent);
   box-shadow:
-    0 0 0 4px rgba(79, 70, 229, 0.15),
-    0 0 16px rgba(79, 70, 229, 0.6);
+    0 0 0 4px rgba(31, 32, 36, 0.15),
+    0 0 16px rgba(31, 32, 36, 0.6);
 }
 
 .timelineYear {
@@ -1883,7 +1883,7 @@ section[id] {
 }
 
 .timelineIndex {
-  color: #aab1c0;
+  color: #b4b4b8;
   font-family: monospace;
   font-size: 0.72rem;
   text-align: right;
@@ -1951,7 +1951,7 @@ section[id] {
   flex-direction: column;
   gap: 5px;
 
-  background: #f7f9fb;
+  background: #f7f7f8;
   border: 1px solid var(--border);
 
   transition:
@@ -1960,8 +1960,8 @@ section[id] {
 }
 
 .archNode:hover {
-  border-color: rgba(79, 70, 229, 0.4);
-  box-shadow: 0 0 24px rgba(79, 70, 229, 0.08);
+  border-color: rgba(31, 32, 36, 0.4);
+  box-shadow: 0 0 24px rgba(31, 32, 36, 0.08);
 }
 
 .archPhase > .archNode {
@@ -1988,13 +1988,13 @@ section[id] {
 }
 
 .archNode--eval {
-  border-color: rgba(79, 70, 229, 0.35);
-  background: linear-gradient(180deg, rgba(79, 70, 229, 0.06), #f7f9fb);
+  border-color: rgba(31, 32, 36, 0.35);
+  background: linear-gradient(180deg, rgba(31, 32, 36, 0.06), #f7f7f8);
 }
 
 .archNode--output {
-  border-color: rgba(79, 70, 229, 0.5);
-  background: linear-gradient(180deg, rgba(79, 70, 229, 0.12), #f7f9fb);
+  border-color: rgba(31, 32, 36, 0.5);
+  background: linear-gradient(180deg, rgba(31, 32, 36, 0.12), #f7f7f8);
 }
 
 .archFlow {
@@ -2169,7 +2169,7 @@ body {
 }
 
 .beyondCard:hover {
-  border-color: rgba(79, 70, 229, 0.4);
+  border-color: rgba(31, 32, 36, 0.4);
   transform: translateY(-4px);
 }
 
@@ -2213,8 +2213,8 @@ body {
 
 .beyondCardWide {
   grid-column: 1 / -1;
-  background: linear-gradient(180deg, rgba(79, 70, 229, 0.05), var(--surface));
-  border-color: rgba(79, 70, 229, 0.25);
+  background: linear-gradient(180deg, rgba(31, 32, 36, 0.05), var(--surface));
+  border-color: rgba(31, 32, 36, 0.25);
 }
 
 .beyondCardWide h3 {
@@ -2235,7 +2235,7 @@ body {
 
 .beyondChips span {
   padding: 8px 12px;
-  color: #5b6475;
+  color: #56575d;
   border: 1px solid var(--border);
   font-size: 0.68rem;
   transition: 0.2s ease;
@@ -2243,7 +2243,7 @@ body {
 
 .beyondChips span:hover {
   color: var(--accent);
-  border-color: rgba(79, 70, 229, 0.5);
+  border-color: rgba(31, 32, 36, 0.5);
 }
 
 /* MOBILE NAV */
@@ -2297,7 +2297,7 @@ body {
 
   padding: 100px 32px 40px;
 
-  background: rgba(245, 246, 248, 0.97);
+  background: rgba(244, 244, 245, 0.97);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 
