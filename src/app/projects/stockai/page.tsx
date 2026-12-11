@@ -5,7 +5,7 @@ import StockAIArchitecture from "../../components/StockAIArchitecture";
 export const metadata: Metadata = {
   title: "AKSYTAI — Real-time Market Intelligence | Mary Syamala",
   description:
-    "AKSYTAI (Symplore) — a real-time market-intelligence platform: live news ingestion, FinBERT sentiment, and evidence-grounded RAG/GenAI via FastAPI on AWS.",
+    "AKSYTAI — a self-built real-time market-intelligence platform: live news ingestion, FinBERT sentiment, and evidence-grounded RAG via FastAPI on AWS.",
 };
 
 export default function StockAIPage() {
@@ -27,7 +27,7 @@ export default function StockAIPage() {
       <section className="caseHero">
 
         <div className="caseEyebrow">
-          SYMPLORE INC. / GENAI · NLP · MARKET INTELLIGENCE
+          SELF-BUILT / NLP · RAG · MARKET INTELLIGENCE
         </div>
 
         <h1>
@@ -55,7 +55,7 @@ export default function StockAIPage() {
 
           <div>
             <span>ROLE</span>
-            <strong>GenAI Engineer</strong>
+            <strong>Sole Builder</strong>
           </div>
 
           <div>
@@ -86,8 +86,8 @@ export default function StockAIPage() {
           <div className="caseText">
 
             <p className="caseLead">
-              AKSYTAI is a real-time market-intelligence platform (built at
-              Symplore) that brings live news, sentiment, and market signals
+              AKSYTAI is a real-time market-intelligence platform I built
+              independently, bringing live news, sentiment, and market signals
               into one evidence-grounded system.
             </p>
 

@@ -166,15 +166,15 @@ export default function Home() {
 
             <div className="projectContent">
               <p className="projectType">
-                GENAI · NLP · MARKET INTELLIGENCE
+                NLP · RAG · MARKET INTELLIGENCE
               </p>
 
               <h3>AKSYTAI</h3>
 
               <p className="projectDescription">
-                A real-time market-intelligence platform (Symplore) that
+                A self-built real-time market-intelligence platform that
                 ingests live news, scores FinBERT sentiment, and serves
-                evidence-grounded RAG/GenAI workflows via FastAPI on
+                evidence-grounded RAG workflows via FastAPI on
                 point-in-time data pipelines deployed across AWS.
               </p>
 
