@@ -97,26 +97,54 @@ const STYLES = `
   }
   .cdh-kpi { background: #ffffff; border: 1px solid var(--border); }
 
-  /* Founder avatar (photo in a lime ring) overlapping the laptop */
+  /* Founder portrait floating at the laptop's corner */
   .cdh-avatar {
     position: absolute;
-    z-index: 30;
-    left: -34px; bottom: -34px;
-    width: 140px; height: 140px;
+    z-index: 40;
+    left: 24px; bottom: 6px;
+    width: 150px; height: 150px;
+  }
+  /* inner wrapper: GSAP drives .cdh-avatar, CSS drives the idle float */
+  .cdh-avatar-inner {
+    position: absolute; inset: 0;
+    animation: cdhFloat 6s ease-in-out infinite;
   }
   .cdh-avatar-ring {
     position: absolute; inset: 0; border-radius: 9999px;
-    background: var(--accent);
-    box-shadow: 0 20px 45px -12px rgba(31,32,36,0.45);
+    background: #ffffff;
+    box-shadow:
+      0 28px 55px -18px rgba(22,23,27,0.45),
+      0 0 0 1px var(--border);
   }
   .cdh-avatar img {
-    position: absolute; inset: 8px;
-    width: calc(100% - 16px); height: calc(100% - 16px);
+    position: absolute; inset: 6px;
+    width: calc(100% - 12px); height: calc(100% - 12px);
     object-fit: cover; border-radius: 9999px;
-    border: 2px solid #f4f4f5;
+  }
+  /* pulsing red "available" badge — echoes the anchor motif */
+  .cdh-avatar-badge {
+    position: absolute; right: 12px; bottom: 12px;
+    width: 22px; height: 22px; border-radius: 9999px;
+    background: var(--anchor);
+    border: 3px solid #ffffff;
+    animation: cdhBadge 2.4s ease-out infinite;
+  }
+  @keyframes cdhFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-9px); }
+  }
+  @keyframes cdhBadge {
+    0%   { box-shadow: 0 0 0 0 rgba(229,72,77,0.55); }
+    70%  { box-shadow: 0 0 0 11px rgba(229,72,77,0); }
+    100% { box-shadow: 0 0 0 0 rgba(229,72,77,0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cdh-avatar-inner { animation: none; transform: none; }
+    .cdh-avatar-badge { animation: none; }
   }
   @media (max-width: 768px) {
-    .cdh-avatar { width: 96px; height: 96px; left: -14px; bottom: -14px; }
+    .cdh-avatar { width: 108px; height: 108px; left: 14px; bottom: -26px; }
+    .cdh-avatar-badge { width: 17px; height: 17px; right: 8px; bottom: 8px; }
   }
 
   /* 3D pointer-parallax laptop */
@@ -350,11 +378,6 @@ export default function CinematicDataHero() {
         {/* Centered laptop with the assembling dashboard + founder avatar */}
         <div className="cdh-laptop relative">
          <div className="cdh-tilt">
-          <div className="cdh-avatar" aria-hidden="true">
-            <div className="cdh-avatar-ring" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/mary-portfolio/mary.jpg" alt="Mary Syamala" />
-          </div>
           <div className="cdh-screen">
             <div className="p-5 md:p-7 text-left">
               {/* Screen top bar */}
@@ -423,6 +446,14 @@ export default function CinematicDataHero() {
             </div>
           </div>
           <div className="cdh-base" aria-hidden="true" />
+         </div>
+         <div className="cdh-avatar" aria-hidden="true">
+           <div className="cdh-avatar-inner">
+             <div className="cdh-avatar-ring" />
+             {/* eslint-disable-next-line @next/next/no-img-element */}
+             <img src="/mary-portfolio/mary.jpg" alt="Mary Syamala" />
+             <span className="cdh-avatar-badge" />
+           </div>
          </div>
         </div>
       </div>
