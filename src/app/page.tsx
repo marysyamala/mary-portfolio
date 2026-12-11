@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import ExperienceTimeline from "./components/ExperienceTimeline";
 import TiltCard from "./components/TiltCard";
 import SkillsViz from "./components/SkillsViz";
+import ProjectThumb from "./components/ProjectThumb";
 import { Reveal, RevealStagger, RevealItem } from "./components/Reveal";
 
 export default function Home() {
@@ -199,6 +200,8 @@ export default function Home() {
               <span className="projectStatus">AI PRODUCT</span>
             </div>
 
+            <ProjectThumb kind="meal" />
+
             <div className="projectContent">
               <p className="projectType">AI · PRODUCT DEVELOPMENT</p>
 
@@ -230,6 +233,8 @@ export default function Home() {
               <span className="projectStatus">ACADEMIC · UT DALLAS</span>
             </div>
 
+            <ProjectThumb kind="chat" />
+
             <div className="projectContent">
               <p className="projectType">LLM · RAG · NLP</p>
 
@@ -257,6 +262,8 @@ export default function Home() {
               <span className="projectStatus">ACADEMIC · BRECW</span>
             </div>
 
+            <ProjectThumb kind="chart" />
+
             <div className="projectContent">
               <p className="projectType">ML · DEEP LEARNING</p>
 
@@ -283,6 +290,8 @@ export default function Home() {
               <span className="projectIndex">05</span>
               <span className="projectStatus">ACADEMIC · BRECW</span>
             </div>
+
+            <ProjectThumb kind="order" />
 
             <div className="projectContent">
               <p className="projectType">WEB APP · SYSTEMS</p>
